@@ -119,4 +119,29 @@ describe('buildXsearchUrl', () => {
     const url = buildXsearchUrl({ query: '  hello   world  ', exactMatch: true });
     expect(url).toBe('https://x.com/search?q=%22hello%22%20%22world%22');
   });
+
+  it('adds since 30 days before now when recentOnly is true and no advanced dates', () => {
+    const url = buildXsearchUrl({ query: 'hello', recentOnly: true, now: new Date('2026-08-12T00:00:00Z') });
+    expect(url).toBe('https://x.com/search?q=since%3A2026-07-13%20hello');
+  });
+
+  it('ignores recentOnly when advanced since is set', () => {
+    const url = buildXsearchUrl({
+      query: 'hello',
+      recentOnly: true,
+      since: '2026-01-01',
+      now: new Date('2026-08-12T00:00:00Z'),
+    });
+    expect(url).toBe('https://x.com/search?q=since%3A2026-01-01%20hello');
+  });
+
+  it('ignores recentOnly when advanced until is set', () => {
+    const url = buildXsearchUrl({
+      query: 'hello',
+      recentOnly: true,
+      until: '2026-08-01',
+      now: new Date('2026-08-12T00:00:00Z'),
+    });
+    expect(url).toBe('https://x.com/search?q=until%3A2026-08-01%20hello');
+  });
 });

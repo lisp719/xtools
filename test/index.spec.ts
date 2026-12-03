@@ -61,6 +61,16 @@ describe('xtools worker', () => {
       expect(html).not.toMatch(/name="japaneseOnly"[^>]*\schecked/);
     });
 
+    it('always shows recentOnly unchecked by default', async () => {
+      const request = new Request(WORKER_ORIGIN + '/xsearch');
+      const ctx = createExecutionContext();
+      const response = await worker.fetch(request, env, ctx);
+      await waitOnExecutionContext(ctx);
+      const html = await response.text();
+      expect(html).toContain('name="recentOnly"');
+      expect(html).not.toMatch(/name="recentOnly"[^>]*\schecked/);
+    });
+
     it('offers count operators as direct fragments', async () => {
       const request = new Request(WORKER_ORIGIN + '/xsearch');
       const ctx = createExecutionContext();
@@ -139,6 +149,38 @@ describe('xtools worker', () => {
       await waitOnExecutionContext(ctx);
       expect(response.status).toBe(302);
       expect(response.headers.get('Location')).toBe('https://x.com/search?q=-min_replies%3A100%20hello');
+    });
+
+    it('adds since when recentOnly is checked and no advanced dates', async () => {
+      const ctx = createExecutionContext();
+      const response = await worker.fetch(postForm('/xsearch', { query: 'hello', recentOnly: 'true' }), env, ctx);
+      await waitOnExecutionContext(ctx);
+      expect(response.status).toBe(302);
+      expect(response.headers.get('Location')).toMatch(/since%3A\d{4}-\d{2}-\d{2}/);
+    });
+
+    it('prefers advanced since over recentOnly', async () => {
+      const ctx = createExecutionContext();
+      const response = await worker.fetch(
+        postForm('/xsearch', { query: 'hello', recentOnly: 'true', since: '2026-01-01' }),
+        env,
+        ctx,
+      );
+      await waitOnExecutionContext(ctx);
+      expect(response.status).toBe(302);
+      expect(response.headers.get('Location')).toBe('https://x.com/search?q=since%3A2026-01-01%20hello');
+    });
+
+    it('prefers advanced until over recentOnly', async () => {
+      const ctx = createExecutionContext();
+      const response = await worker.fetch(
+        postForm('/xsearch', { query: 'hello', recentOnly: 'true', until: '2026-08-01' }),
+        env,
+        ctx,
+      );
+      await waitOnExecutionContext(ctx);
+      expect(response.status).toBe(302);
+      expect(response.headers.get('Location')).toBe('https://x.com/search?q=until%3A2026-08-01%20hello');
     });
   });
 
