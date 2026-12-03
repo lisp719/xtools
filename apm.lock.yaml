@@ -1,6 +1,8 @@
-lockfile_version: '1'
-generated_at: '2026-11-18T15:52:05.538645+00:00'
-apm_version: 0.35.1
+lockfile_version: '4'
+generated_at: '2026-12-03T10:47:14.897393+00:00'
+apm_version: 0.39.1
+manifest_targets:
+- opencode
 dependencies:
 - repo_url: _local/.common.instructions.md
   name: .common.instructions.md
@@ -8,7 +10,7 @@ dependencies:
   package_type: apm_package
   source: local
   local_path: ~/.templates/.common.instructions.md
-  content_hash: sha256:9f568da6ced4e0f4b942e1a05c84cfa390f8537cda20fbbc2d09885c6b850b6d
+  content_hash: sha256:2b4cb1c987735b87f7227b85e4c8530dde2ea4b093f7f8b5725388f856100271
 - repo_url: humanlayer/skills
   name: show-me
   host: github.com
@@ -16,7 +18,7 @@ dependencies:
   version: 1.0.1
   virtual_path: plugins/show-me
   is_virtual: true
-  package_type: skill_bundle
+  package_type: marketplace_plugin
   deployed_files:
   - .agents/skills/show-me
   - .agents/skills/show-me/SKILL.md
@@ -24,7 +26,7 @@ dependencies:
   deployed_file_hashes:
     .agents/skills/show-me/SKILL.md: sha256:434a2346cc95e313b0d367d477dda2e23ba642dd2181757415a09500664af100
     .agents/skills/show-me/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
-  content_hash: sha256:de758a556e8d6d87730641d2c5a6a1107d65f64173e486a08575e3e8720f74a5
+  content_hash: sha256:a1029581d740002d262a73290c2e402c5cb585800f1360848dca7b6b82f8b36c
   declared_license: MIT
 - repo_url: mattpocock/skills
   name: mattpocock-skills
@@ -219,7 +221,7 @@ dependencies:
     .agents/skills/writing-for-agents/SKILL-MECHANICS.md: sha256:c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059
     .agents/skills/writing-for-agents/SKILL.md: sha256:551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a
     .agents/skills/writing-for-agents/agents/openai.yaml: sha256:eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b
-  content_hash: sha256:9fcfbd0a4affa275155096aec5fdf0d51edcb829d7838474385b1c3d627c9d39
+  content_hash: sha256:019a29c22a9a6a4dff8dbfc47c6a470373a809cb544c8b7b2b5c8f146f21e619
   declared_license: MIT
 deployments:
 - kind: project-relative
