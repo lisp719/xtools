@@ -2,6 +2,12 @@ export function escapeDataString(value: string): string {
   return encodeURIComponent(value).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 }
 
+const RECENT_WINDOW_DAYS = 30;
+
+function formatRecentSince(base: Date): string {
+  return new Date(base.getTime() - RECENT_WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
 export interface XhomeOptions {
   filter?: string;
   until?: string;
@@ -23,6 +29,8 @@ export interface XsearchOptions {
   filter?: string;
   since?: string;
   until?: string;
+  recentOnly?: boolean;
+  now?: Date;
   countType?: string;
   countValue?: string;
   query?: string;
@@ -36,6 +44,10 @@ export function buildXsearchUrl(options: XsearchOptions): string {
   if (options.excludeReplies) parts.push('-filter:replies');
   if (options.filter) parts.push(options.filter);
   if (options.since) parts.push('since:' + options.since);
+  else if (!options.until && options.recentOnly) {
+    const base = options.now ?? new Date();
+    parts.push('since:' + formatRecentSince(base));
+  }
   if (options.until) parts.push('until:' + options.until);
   if (options.countType && options.countValue) parts.push(options.countType + ':' + options.countValue);
   if (options.query && options.query.trim()) {

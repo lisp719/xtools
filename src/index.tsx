@@ -36,6 +36,7 @@ app.post('/xsearch', async (c) => {
     filter: (form.get('filter') as string) || undefined,
     since: (form.get('since') as string) || undefined,
     until: (form.get('until') as string) || undefined,
+    recentOnly: form.get('recentOnly') === 'true',
     countType: (form.get('countType') as string) || undefined,
     countValue: (form.get('countValue') as string) || undefined,
     query: (form.get('query') as string) || undefined,

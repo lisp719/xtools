@@ -22,6 +22,10 @@ export function Xsearch() {
             <input type="checkbox" name="excludeReplies" value="true" />
             リプライを除外
           </label>
+          <label>
+            <input type="checkbox" name="recentOnly" value="true" />
+            1ヶ月以内のポストのみ
+          </label>
         </fieldset>
         <fieldset>
           <legend>表示</legend>
