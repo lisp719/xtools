@@ -178,10 +178,10 @@ importers:
     devDependencies:
       '@cloudflare/vitest-pool-workers':
         specifier: ^0.23.0
-        version: 0.23.0(@cloudflare/workers-types@5.20261124.2)(@vitest/runner@4.1.11)(@vitest/snapshot@4.1.11)(vitest@4.1.11(vite@8.3.6(esbuild@0.28.2)))
+        version: 0.23.0(@cloudflare/workers-types@5.20261201.1)(@vitest/runner@4.1.11)(@vitest/snapshot@4.1.11)(vitest@4.1.11(vite@8.3.6(esbuild@0.28.2)))
       '@cloudflare/workers-types':
-        specifier: ^5.20261124.2
-        version: 5.20261124.2
+        specifier: ^5.20261201.1
+        version: 5.20261201.1
       prettier:
         specifier: ^3.10.1
         version: 3.10.1
@@ -193,7 +193,7 @@ importers:
         version: 4.1.11(vite@8.3.6(esbuild@0.28.2))
       wrangler:
         specifier: ^4.168.0
-        version: 4.168.0(@cloudflare/workers-types@5.20261124.2)(vitest@4.1.11(vite@8.3.6(esbuild@0.28.2)))
+        version: 4.168.0(@cloudflare/workers-types@5.20261201.1)(vitest@4.1.11(vite@8.3.6(esbuild@0.28.2)))
 
 packages:
 
@@ -291,8 +291,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@cloudflare/workers-types@5.20261124.2':
-    resolution: {integrity: sha512-zgpqEeenF5zm6Riayxxt5GQZUPGGxw6OgDEVISnFoojBx/13wR0F14/SXiQpH+vsSlp+sT5jgMgF+7Kfsm253w==}
+  '@cloudflare/workers-types@5.20261201.1':
+    resolution: {integrity: sha512-L34Vr3QDacBmZY9nVxyqU/dj6XNgl/c+MduZDcxlwE9f4qH7uifcyIfDHmdekn6XFL0VMzpj6Z7QVnuFZ30pug==}
 
   '@cloudflare/workers-utils@0.57.0':
     resolution: {integrity: sha512-6NulTDuddhxZUvCmDeyIVtn54Wo0rTV58YztF46V8NKBpH+PISm3aiudkCn0vLlRWeyYReNu5XmdE7hyvTwoLg==}
@@ -1823,7 +1823,7 @@ snapshots:
     optionalDependencies:
       workerd: 1.20261123.1
 
-  '@cloudflare/vitest-pool-workers@0.23.0(@cloudflare/workers-types@5.20261124.2)(@vitest/runner@4.1.11)(@vitest/snapshot@4.1.11)(vitest@4.1.11(vite@8.3.6(esbuild@0.28.2)))':
+  '@cloudflare/vitest-pool-workers@0.23.0(@cloudflare/workers-types@5.20261201.1)(@vitest/runner@4.1.11)(@vitest/snapshot@4.1.11)(vitest@4.1.11(vite@8.3.6(esbuild@0.28.2)))':
     dependencies:
       '@vitest/runner': 4.1.11
       '@vitest/snapshot': 4.1.11
@@ -1831,7 +1831,7 @@ snapshots:
       esbuild: 0.28.1
       miniflare: 5.20260815.0-alpha
       vitest: 4.1.11(vite@8.3.6(esbuild@0.28.2))
-      wrangler: 4.124.0(@cloudflare/workers-types@5.20261124.2)
+      wrangler: 4.124.0(@cloudflare/workers-types@5.20261201.1)
       zod: 4.4.3
     transitivePeerDependencies:
       - '@cloudflare/workers-types'
@@ -1868,7 +1868,7 @@ snapshots:
   '@cloudflare/workerd-windows-64@1.20261123.1':
     optional: true
 
-  '@cloudflare/workers-types@5.20261124.2': {}
+  '@cloudflare/workers-types@5.20261201.1': {}
 
   '@cloudflare/workers-utils@0.57.0(vitest@4.1.11(vite@8.3.6(esbuild@0.28.2)))':
     dependencies:
@@ -2996,7 +2996,7 @@ snapshots:
       '@cloudflare/workerd-linux-arm64': 1.20261123.1
       '@cloudflare/workerd-windows-64': 1.20261123.1
 
-  wrangler@4.124.0(@cloudflare/workers-types@5.20261124.2):
+  wrangler@4.124.0(@cloudflare/workers-types@5.20261201.1):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.0
       '@cloudflare/unenv-preset': 2.16.1(unenv@2.0.0-rc.24)(workerd@1.20260815.1)
@@ -3007,13 +3007,13 @@ snapshots:
       unenv: 2.0.0-rc.24
       workerd: 1.20260815.1
     optionalDependencies:
-      '@cloudflare/workers-types': 5.20261124.2
+      '@cloudflare/workers-types': 5.20261201.1
       fsevents: 2.3.3
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  wrangler@4.168.0(@cloudflare/workers-types@5.20261124.2)(vitest@4.1.11(vite@8.3.6(esbuild@0.28.2))):
+  wrangler@4.168.0(@cloudflare/workers-types@5.20261201.1)(vitest@4.1.11(vite@8.3.6(esbuild@0.28.2))):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.1
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261123.1)
@@ -3029,7 +3029,7 @@ snapshots:
       unenv: 2.0.0-rc.24
       workerd: 1.20261123.1
     optionalDependencies:
-      '@cloudflare/workers-types': 5.20261124.2
+      '@cloudflare/workers-types': 5.20261201.1
       fsevents: 2.3.3
     transitivePeerDependencies:
       - '@types/node'
