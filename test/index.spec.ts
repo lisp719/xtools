@@ -84,6 +84,34 @@ describe('xtools worker', () => {
       expect(html).not.toContain('value="max_faves"');
       expect(html).not.toContain('value="max_replies"');
     });
+
+    it('renders display options before search conditions', async () => {
+      const request = new Request(WORKER_ORIGIN + '/xsearch');
+      const ctx = createExecutionContext();
+      const response = await worker.fetch(request, env, ctx);
+      await waitOnExecutionContext(ctx);
+      const html = await response.text();
+      expect(html.indexOf('表示')).toBeLessThan(html.indexOf('検索条件'));
+    });
+
+    it('renders latestOnly before followersOnly', async () => {
+      const request = new Request(WORKER_ORIGIN + '/xsearch');
+      const ctx = createExecutionContext();
+      const response = await worker.fetch(request, env, ctx);
+      await waitOnExecutionContext(ctx);
+      const html = await response.text();
+      expect(html.indexOf('name="latestOnly"')).toBeLessThan(html.indexOf('name="followersOnly"'));
+    });
+
+    it('renders recentOnly before japaneseOnly before excludeReplies', async () => {
+      const request = new Request(WORKER_ORIGIN + '/xsearch');
+      const ctx = createExecutionContext();
+      const response = await worker.fetch(request, env, ctx);
+      await waitOnExecutionContext(ctx);
+      const html = await response.text();
+      expect(html.indexOf('name="recentOnly"')).toBeLessThan(html.indexOf('name="japaneseOnly"'));
+      expect(html.indexOf('name="japaneseOnly"')).toBeLessThan(html.indexOf('name="excludeReplies"'));
+    });
   });
 
   describe('POST /xsearch', () => {
