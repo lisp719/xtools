@@ -13,7 +13,22 @@ export function Xsearch() {
           </label>
         </fieldset>
         <fieldset>
+          <legend>表示</legend>
+          <label>
+            <input type="checkbox" name="latestOnly" value="true" />
+            最新タブで表示
+          </label>
+          <label>
+            <input type="checkbox" name="followersOnly" value="true" />
+            フォロー中のツイートのみ表示
+          </label>
+        </fieldset>
+        <fieldset>
           <legend>検索条件</legend>
+          <label>
+            <input type="checkbox" name="recentOnly" value="true" />
+            1ヶ月以内のポストのみ
+          </label>
           <label>
             <input type="checkbox" name="japaneseOnly" value="true" />
             日本語のツイートのみ検索
@@ -21,21 +36,6 @@ export function Xsearch() {
           <label>
             <input type="checkbox" name="excludeReplies" value="true" />
             リプライを除外
-          </label>
-          <label>
-            <input type="checkbox" name="recentOnly" value="true" />
-            1ヶ月以内のポストのみ
-          </label>
-        </fieldset>
-        <fieldset>
-          <legend>表示</legend>
-          <label>
-            <input type="checkbox" name="followersOnly" value="true" />
-            フォロー中のツイートのみ表示
-          </label>
-          <label>
-            <input type="checkbox" name="latestOnly" value="true" />
-            最新タブで表示
           </label>
         </fieldset>
         <details>
