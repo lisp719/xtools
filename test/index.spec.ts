@@ -69,6 +69,7 @@ describe('xtools worker', () => {
       const html = await response.text();
       expect(html).toContain('name="recentOnly"');
       expect(html).not.toMatch(/name="recentOnly"[^>]*\schecked/);
+      expect(html).toContain('1週間以内のポストのみ');
     });
 
     it('offers count operators as direct fragments', async () => {

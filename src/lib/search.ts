@@ -2,7 +2,7 @@ export function escapeDataString(value: string): string {
   return encodeURIComponent(value).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 }
 
-const RECENT_WINDOW_DAYS = 30;
+const RECENT_WINDOW_DAYS = 7;
 
 function formatRecentSince(base: Date): string {
   return new Date(base.getTime() - RECENT_WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);

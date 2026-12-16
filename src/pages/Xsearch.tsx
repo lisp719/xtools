@@ -27,7 +27,7 @@ export function Xsearch() {
           <legend>検索条件</legend>
           <label>
             <input type="checkbox" name="recentOnly" value="true" />
-            1ヶ月以内のポストのみ
+            1週間以内のポストのみ
           </label>
           <label>
             <input type="checkbox" name="japaneseOnly" value="true" />
