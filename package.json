@@ -5,11 +5,11 @@
   "packageManager": "pnpm@12.14.0",
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy --minify",
+    "dev": "cf dev",
+    "deploy": "cf deploy",
+    "build": "cf build",
     "test": "vitest",
-    "typecheck": "tsc --noEmit",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings"
+    "typecheck": "cf build && tsc --noEmit"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.5.0",
@@ -17,11 +17,13 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "^0.23.0",
+    "@cloudflare/vite-plugin": "^2.2.0",
+    "@cloudflare/vitest-plugin": "^1.13.0",
     "@cloudflare/workers-types": "^5.20261214.1",
+    "cf": "^1.1.0",
     "prettier": "^3.10.3",
     "typescript": "^7.0.2",
-    "vitest": "^4.1.11",
-    "wrangler": "^4.173.1"
+    "vite": "^8.4.4",
+    "vitest": "^4.1.11"
   }
 }
