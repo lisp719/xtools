@@ -6,5 +6,7 @@ export default defineConfig({
     name: 'xtools',
     compatibilityDate: '2026-08-11',
     entrypoint,
+    domains: ['xtools.mogura.dev'],
+    workersDev: false,
   },
 });
